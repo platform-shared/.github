@@ -19,7 +19,7 @@ rest. They know no product — capabilities only, never a domain feature.
 
 | Package | What it gives a service |
 |---|---|
-| `Platform.Shared.Infrastructure` | EF Core on PostgreSQL: one save per command, the outbox, audit and soft-delete, every aggregate's optimistic concurrency, lists read by keyset or page, the database checked at start, scheduled jobs |
+| `Platform.Shared.Infrastructure` | EF Core on PostgreSQL: one save per command, the outbox, audit and soft-delete, every aggregate's optimistic concurrency, lists read by keyset or page, the database checked at start, scheduled jobs — each run a trace of its own |
 | `Platform.Shared.Messaging` | MassTransit on RabbitMQ: retries, the inbox and the outbox (a service that only consumes gets the inbox alone, a process with no database consumes with neither), one trace across the broker, a log line for every consumed message |
 | `Platform.Shared.Caching` | Redis as a best-effort cache: it speeds a read up and never fails one; an entry is read only in the shape it was written in, and a read never puts back a value a write replaced meanwhile |
 | `Platform.Shared.Storage` | Any S3-compatible object storage, its buckets made at start |
@@ -37,7 +37,7 @@ rest. They know no product — capabilities only, never a domain feature.
 | Package | What it gives a service |
 |---|---|
 | `Platform.Shared.Testing` | The test kit: containers at the stack's own versions, a quiet step log, an OpenID Connect stand-in, the checks of a list's index, a schema, the settings and who may call each route, a check that names every problem it finds, an error answer asserted whole (status, error code, trace), a check of the API document, a test host's requests from a proxy's address |
-| `Platform.Shared.Build` | The shared checks every project of a repository builds under: the analyzers, every warning an error, the banned APIs, the dependency rule of a service's layers, the audit of vulnerable packages, the secret scanner's rules |
+| `Platform.Shared.Build` | The shared checks every project of a repository builds under: the analyzers, every warning an error, the banned APIs, the dependency rule of a service's layers, the audit of vulnerable packages, the secret scanner's rules, a package's public API described whole |
 
 ### Proven where it lives
 
@@ -51,7 +51,7 @@ Each tested here once, so a service tests only its own configuration:
 - the API document's shape: every answer typed, every error the platform's problem.
 
 Versioned together (one version for every package), published to GitHub Packages, each version's notes on the
-repository's Releases page.
+repository's Releases page; every public type and member is described, and an IDE shows it from the package.
 
 ### Status
 
