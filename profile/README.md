@@ -11,7 +11,7 @@ rest. They know no product — capabilities only, never a domain feature.
 
 | Package | What it gives a service |
 |---|---|
-| `Platform.Shared.Kernel` | Entities and aggregates, domain events, UUIDv7 keys, results and typed domain errors, the one JSON policy (numbers as numbers, enums by name, on every channel), the contract of a list (pages, cursors, sorts) |
+| `Platform.Shared.Kernel` | Entities and aggregates, domain events, UUIDv7 keys, results and typed domain errors, the error codes the platform answers by itself, the one JSON policy (numbers as numbers, enums by name, on every channel), the contract of a list (pages, cursors, sorts) |
 | `Platform.Shared.Contracts` | The envelope of an integration event: its id, its time, the trace it belongs to |
 | `Platform.Shared.Validation` | The checks of a list request in the application layer: its page (a registry no deeper than 100 000 rows), its cursor, its search text — a bad one is a 400 under its field |
 
