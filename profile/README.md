@@ -28,7 +28,7 @@ rest. They know no product — capabilities only, never a domain feature.
 
 | Package | What it gives a service |
 |---|---|
-| `Platform.Shared.Web` | One error contract (ProblemDetails with an error code and the trace), typed answers and an API document described from the service's own comments in one form — every answer and each error's codes, who may call — read on a page the service serves itself, sending nothing outward, readiness a container's health check can ask, rate limits per account or per client network (an IPv6 address by its /64), request logs, the API document and stacks shown by a deployment's setting, settings from an environment file |
+| `Platform.Shared.Web` | One error contract (ProblemDetails with an error code and the trace), typed answers and an API document described from the service's own comments in one form — every answer and each error's codes, who may call — read on a page the service serves itself, sending nothing outward, readiness a container's health check can ask, rate limits per account or per client network (an IPv6 address by its /64), request logs, a request as a trace of its steps and the process's metrics shipped over OpenTelemetry where a deployment names a receiver, the API document and stacks shown by a deployment's setting, settings from an environment file |
 | `Platform.Shared.Security` | JWT bearer sign-in, every route closed unless it says it is open, the caller's id read in one place, scopes, the admin policy, an expired token refused after a small, explicit clock skew |
 | `Platform.Shared.Bff` | A backend-for-frontend in a few calls: the sign-in by Authorization Code + PKCE, the session in Redis behind a random secret in an HttpOnly cookie, the access token refreshed in silence — one refresh per session at a time, its expiry never guessed — and attached to every proxied request, CSRF, the sign-out that ends the identity provider's sign-in too, a refused sign-in told to the app, every session of an account ended at once, an API document naming every operation it proxies as its app calls it; for an app with higher rights a new sign-in each time, a session's cap, an idle time only a person renews and a hub's connection ended with its session |
 
@@ -43,7 +43,8 @@ rest. They know no product — capabilities only, never a domain feature.
 
 Each tested here once, so a service tests only its own configuration:
 
-- retries and the outbox on a real broker, and the trace across it;
+- retries and the outbox on a real broker, and the trace across it; a failed message moved back from its error queue,
+  handled once;
 - the cache's failure, a lost concurrent change refused, the database's collation;
 - the body limit on a real Kestrel;
 - a BFF's sign-in, refresh and sign-out, and the end of an account's sessions, against an OpenID Connect stand-in;
