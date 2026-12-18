@@ -57,4 +57,4 @@ repository's Releases page; every public type and member is described, and an ID
 
 ### Status
 
-The repository is private for now and opens together with the platform.
+The repository is open: it builds and tests from a clone alone — everything it depends on comes from nuget.org.
